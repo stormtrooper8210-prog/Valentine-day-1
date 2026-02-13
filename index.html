@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nirgam ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;cursor:none;}
+body{
+background:#14001f;
+color:white;
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor{
+width:20px;height:20px;
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+background:radial-gradient(circle,#ff4fa3,#ff1493);
+box-shadow:0 0 15px #ff1493,0 0 30px #ff69b4;
+z-index:5000;
+transform:translate(-50%,-50%);
+}
+
+/* ===== PARTICLE BACKGROUND ===== */
+#particles{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+z-index:-1;
+}
+
+/* ===== LOCK SCREEN ===== */
+#lock{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff1493,#ff69b4);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:3000;
+animation:fadeOut 2s ease forwards;
+animation-delay:4s;
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+.lock-heart{
+font-size:60px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.3);}
+100%{transform:scale(1);}
+}
+
+/* ===== SECTIONS ===== */
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:80px 20px;
+opacity:0;
+transform:translateY(40px);
+transition:1.2s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* ===== HEADINGS ===== */
+h1{
+font-family:'Playfair Display',serif;
+font-size:70px;
+background:linear-gradient(90deg,#ff4fa3,#ffc0f5,#ff4fa3);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 25px rgba(255,0,150,0.8);
+}
+
+h2{
+font-family:'Playfair Display',serif;
+font-size:45px;
+margin-bottom:25px;
+background:linear-gradient(90deg,#ff80c8,#ffd6f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* ===== PARALLAX PHOTO ===== */
+.photo{
+width:90%;
+max-width:900px;
+height:70vh;
+background:url('your-photo.jpg') center/cover fixed;
+border-radius:30px;
+box-shadow:0 30px 60px rgba(255,0,150,0.6);
+margin-top:40px;
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+padding:15px 40px;
+border-radius:50px;
+border:none;
+font-weight:600;
+cursor:pointer;
+margin:15px;
+font-size:17px;
+transition:0.3s;
+}
+
+.yes{
+background:linear-gradient(90deg,#ff1493,#ff69b4);
+color:white;
+box-shadow:0 0 30px rgba(255,0,150,0.8);
+}
+
+.yes:hover{transform:scale(1.1);}
+
+.no{
+background:white;
+color:#ff1493;
+position:relative;
+}
+
+/* ===== COUNTDOWN ===== */
+#countdown{
+font-size:28px;
+letter-spacing:2px;
+margin-top:20px;
+color:#ffd6f7;
+}
+
+/* ===== SECRET MESSAGE ===== */
+#secret{
+display:none;
+margin-top:20px;
+font-size:20px;
+color:#ffc0f5;
+}
+
+/* ===== FIREWORKS ===== */
+canvas.fireworks{
+position:fixed;
+top:0;left:0;
+pointer-events:none;
+z-index:2000;
+}
+
+@media(max-width:768px){
+h1{font-size:45px;}
+.photo{background-attachment:scroll;}
+}
+
+</style>
+</head>
+<body>
+
+<div id="lock">
+<div class="lock-heart">❤️</div>
+<h2>For Nirgam</h2>
+<p>From Tabarak</p>
+</div>
+
+<canvas id="particles"></canvas>
+<canvas class="fireworks" id="fireworks"></canvas>
+<div class="cursor" id="cursor"></div>
+
+<section>
+<h1>Nirgam</h1>
+<p style="max-width:700px;margin-top:20px;color:#ffd6f7;">
+Since 28 September 2025… every midnight reminds me I am the luckiest person alive.
+</p>
+</section>
+
+<section>
+<h2>Us Together</h2>
+<div class="photo"></div>
+<p style="margin-top:15px;color:#ffd6f7;">Replace "your-photo.jpg" with your real image</p>
+</section>
+
+<section>
+<h2>Countdown to 28 September 2026</h2>
+<div id="countdown"></div>
+</section>
+
+<section>
+<h2>Will You Be Mine Forever?</h2>
+<button class="btn yes" onclick="celebrate()">YES</button>
+<button class="btn no" id="noBtn">NO</button>
+<p id="secret">Midnight truth: I will always choose you. ❤️</p>
+</section>
+
+<script>
+
+/* ===== CUSTOM CURSOR ===== */
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* ===== SCROLL REVEAL ===== */
+const sections=document.querySelectorAll("section");
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add("show");}
+});
+});
+sections.forEach(sec=>observer.observe(sec));
+
+/* ===== PARTICLES ===== */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<120;i++){
+particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
+}
+function animateParticles(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="rgba(255,192,245,0.7)";
+ctx.fill();
+p.y-=0.3;
+if(p.y<0)p.y=canvas.height;
+});
+requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ===== COUNTDOWN ===== */
+function updateCountdown(){
+const target=new Date("September 28, 2026 00:00:00").getTime();
+const now=new Date().getTime();
+const diff=target-now;
+const d=Math.floor(diff/(1000*60*60*24));
+const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((diff%(1000*60*60))/(1000*60));
+const s=Math.floor((diff%(1000*60))/1000);
+document.getElementById("countdown").innerHTML=
+`${d} Days ${h} Hours ${m} Minutes ${s} Seconds`;
+}
+setInterval(updateCountdown,1000);
+
+/* ===== DANCING NO ===== */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*200-100}px)`;
+});
+
+/* ===== CELEBRATION ===== */
+function celebrate(){
+document.getElementById("secret").style.display="block";
+fireworks();
+}
+
+/* ===== FIREWORKS BURST ===== */
+function fireworks(){
+const fw=document.getElementById("fireworks");
+const fctx=fw.getContext("2d");
+fw.width=window.innerWidth;
+fw.height=window.innerHeight;
+for(let i=0;i<250;i++){
+fctx.beginPath();
+fctx.arc(Math.random()*fw.width,
+Math.random()*fw.height,
+3,0,Math.PI*2);
+fctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+fctx.fill();
+}
+setTimeout(()=>fctx.clearRect(0,0,fw.width,fw.height),1500);
+}
+
+</script>
+
+</body>
+</html>
